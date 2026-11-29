@@ -1,91 +1,109 @@
-"use client"
 
-import React, { useEffect, useRef, useState} from "react"
-import Image from "next/image"
-import gsap from "gsap"
-import { useGSAP } from "@gsap/react"
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 
 interface PreloaderProps {
-  isLoaded: boolean
-  onFinish: () => void
+  isLoaded: boolean;
+  onFinish: () => void;
 }
 
-const Preloader: React.FC<PreloaderProps> = ({ isLoaded, onFinish }) => {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const logoRef = useRef<HTMLDivElement>(null)
-  const progressRef = useRef<HTMLDivElement>(null)
-  const [progress, setProgress] = useState(0)
+const Preloader: React.FC<PreloaderProps> = ({
+  isLoaded,
+  onFinish,
+}) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const logoRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
 
+  const finishedRef = useRef(false);
+
+  const [progress, setProgress] = useState(0);
+
+  // Loading progress
   useEffect(() => {
-    let interval: NodeJS.Timeout;
-
-    if (!isLoaded) {
-      interval = setInterval(() => {
-        setProgress((prev) => {
-          if (prev >= 99) return prev;
-          return Math.min(99, prev + Math.random() * 5);
-        });
-      }, 200);
-    } else {
+    if (isLoaded) {
       setProgress(100);
+      return;
     }
 
-    return () => clearInterval(interval);
+    const interval = window.setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 99) return 99;
+
+        return Math.min(99, prev + Math.random() * 5);
+      });
+    }, 200);
+
+    return () => window.clearInterval(interval);
   }, [isLoaded]);
 
-  useGSAP(() => {
-     if (!containerRef.current) return;
+  // Entrance animation: run only once
+  useGSAP(
+    () => {
+      const tl = gsap.timeline();
 
-     const tl = gsap.timeline();
-     tl.from(logoRef.current, 
-         { 
-            opacity: 0.5, 
-            scale: 0.8, 
-            duration: 1,
-            y: 20, 
-            ease: "power3.out" 
-         }
-      ).from(progressRef.current, 
-         { 
-            opacity: 0,
-            width: 0,
-            duration: 0.8,
-            ease: "power2.out"
-         },
-         "-=0.5"
+      tl.from(logoRef.current, {
+        opacity: 0.5,
+        scale: 0.8,
+        duration: 1,
+        y: 20,
+        ease: "power3.out",
+      }).from(
+        progressRef.current,
+        {
+          opacity: 0,
+          duration: 0.8,
+          ease: "power2.out",
+        },
+        "-=0.5"
       );
-
-      if (isLoaded && progress === 100) {
-         const exitTl = gsap.timeline({
-            onComplete: onFinish,
-            delay: 0.5,
-         });
-
-         exitTl
-         .to(logoRef.current, {
-            y: -20,
-            duration: 1,
-            ease: "power2.in"
-         })
-         .to(
-            containerRef.current,
-            {
-               yPercent: -100,
-               duration: 1,
-               ease: "power4.inOut"
-            },
-            "-=0.2"
-         )
-      }
     },
-    { dependencies: [isLoaded, progress], scope: containerRef }
-  )
+    { scope: containerRef }
+  );
+
+  // Exit animation: run when loading finishes
+  useEffect(() => {
+    if (!isLoaded || finishedRef.current) return;
+
+    finishedRef.current = true;
+
+    const tl = gsap.timeline({
+      delay: 0.5,
+      onComplete: onFinish,
+    });
+
+    tl.to(logoRef.current, {
+      y: -20,
+      opacity: 0,
+      duration: 0.7,
+      ease: "power2.in",
+    }).to(
+      containerRef.current,
+      {
+        yPercent: -100,
+        duration: 1,
+        ease: "power4.inOut",
+      },
+      "-=0.2"
+    );
+
+    return () => {
+      tl.kill();
+    };
+  }, [isLoaded, onFinish]);
 
   return (
-    <div ref={containerRef} className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-primary overflow-hidden">
+    <div
+      ref={containerRef}
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-primary overflow-hidden"
+    >
       <div ref={logoRef} className="relative mb-8">
-        {/* <Image src="/images/nav-logo.svg" alt="Spylt Logo" width={150} height={150} className="w-32 md:w-60" priority /> */}
+        {/* Add your logo here */}
       </div>
+
       <div className="w-64 h-1 bg-primary/20 rounded-full overflow-hidden relative">
         <div
           ref={progressRef}
@@ -93,8 +111,12 @@ const Preloader: React.FC<PreloaderProps> = ({ isLoaded, onFinish }) => {
           style={{ width: `${progress}%` }}
         />
       </div>
-      <div className="mt-4 font-bold text-milk uppercase tracking-widest text-xs">Loading... {Math.round(progress)}%</div>
+
+      <div className="mt-4 font-bold text-milk uppercase tracking-widest text-xs">
+        Loading... {Math.round(progress)}%
+      </div>
     </div>
-  )
+  );
 };
-export default Preloader
+
+export default Preloader;
