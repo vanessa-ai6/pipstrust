@@ -1,87 +1,134 @@
-"use client"
+"use client";
 
-import Image from 'next/image'
-import React, { useState } from 'react'
-import CurrencyCompare from './CurrencyCompare'
-
-const services = [
-	{
-		id: 'investment-consultancy',
-		title: 'Investment Consultancy',
-		desc: "We do in-depth work on formulating clients' investment strategies, helping them fulfill their investment dreams.",
-		img: '/investment-consultancy-sm.jpg',
-	},
-	{
-		id: 'crypto-investment',
-		title: 'Cryptocurrency Investment',
-		desc: 'Virtual or crypto currencies like Bitcoin and Ethereum are definitely by far the hottest investment.',
-		img: '/crypto-investment-sm.jpg',
-	},
-	{
-		id: 'forex-trading',
-		title: 'Forex Trading',
-		desc: 'The Forex market also referred to as the "Currency market", it is the largest and most liquid market in the world.',
-		img: '/forex-investment-sm.jpg',
-	},
-	{
-		id: 'stock-commodities',
-		title: 'Stock & Commodities',
-		desc: 'Stock & Commodities can actually reduce overall risk as a part of a diversified portfolio.',
-		img: '/hero_light.png',
-	},
-	{
-		id: 'real-estate',
-		title: 'Real Estate Investment',
-		desc: 'Investing in real estate has become increasingly popular and can be a reliable long-term asset.',
-		img: '/stats_bg_light.png',
-	},
-	{
-		id: 'cannabis',
-		title: 'Cannabis Investment',
-		desc: 'Cannabis is an emerging investment sector in markets where it is legal; consider regulatory risk.',
-		img: '/window.svg',
-	},
-]
+import Link from "next/link";
+import Image from "next/image";
+import { useState } from "react";
+import { services } from "@/constants";
+import CurrencyCompare from "./CurrencyCompare";
 
 export default function Services() {
-	const [showAll, setShowAll] = useState(false)
+  const [showAll, setShowAll] = useState(false);
 
-	const displayed = showAll ? services : services.slice(0, 3)
+  const displayedServices = showAll
+    ? services
+    : services.slice(0, 3);
 
-	return (
-		<section className="py-12" >
-			<div className="container mx-auto px-4">
-				<div className="text-center">
-					<div className="uppercase text-sm font-bold text-emerald-300">OUR SERVICES</div>
-					<h2 className="my-4 text-black text-2xl md:text-3xl">Bring to the table win-win survival strategies to ensure proactive domination.</h2>
-					<div className="divider mx-auto my-4" style={{ width: 80, height: 4 }} />
-				</div>
+  return (
+    <section
+      id="services"
+      className="relative overflow-hidden bg-[#0a0a0a] py-16 md:py-24"
+    >
+      <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-emerald-500/[0.06] blur-[120px]" />
 
-				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-					{displayed.map((s) => (
-						<div key={s.id} className="bg-white rounded-lg overflow-hidden shadow-sm">
-							<div className="relative h-48 w-full">
-								<Image src={s.img} alt={s.title} fill style={{ objectFit: 'cover' }} />
-							</div>
-							<div className="p-4">
-								<h3 className="font-semibold text-lg mb-2">{s.title}</h3>
-								<p className="text-sm text-slate-700">{s.desc}</p>
-							</div>
-						</div>
-					))}
-				</div>
+      <div className="pointer-events-none absolute -right-40 bottom-20 h-80 w-80 rounded-full bg-emerald-500/[0.05] blur-[120px]" />
 
-				<div className="text-center my-6">
-					<button
-						aria-expanded={showAll}
-						onClick={() => setShowAll((v) => !v)}
-						className="px-6 py-3 bg-white text-slate-900 font-semibold rounded-lg hover:bg-emerald-300"
-					>
-						{showAll ? 'SHOW LESS' : 'READ MORE'}
-					</button>
-				</div>
-            <CurrencyCompare />
-			</div>
-		</section>
-	)
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
+
+        {/* Heading */}
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-400 sm:text-sm">
+            Our Services
+          </span>
+
+          <h2 className="mt-5 text-2xl font-bold leading-tight text-white sm:text-3xl md:text-4xl">
+            Smart Investment Solutions for Your Financial Future
+          </h2>
+
+          <div className="mx-auto mt-6 h-1 w-16 rounded-full bg-emerald-500" />
+
+          <p className="mt-5 text-sm leading-7 text-gray-400 sm:text-base">
+            Discover a range of investment opportunities and financial
+            solutions designed to help you make informed investment decisions.
+          </p>
+        </div>
+
+        {/* Services */}
+        <div
+          id="services-grid"
+          className="mt-14 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {displayedServices.map((service, index) => (
+            <Link
+					key={service.id}
+					href={`/services/${service.id}`}
+					className="group block overflow-hidden rounded-2xl border border-white/[0.07] bg-[#111715] transition-all duration-500 hover:-translate-y-2 hover:border-emerald-500/40 hover:shadow-[0_20px_50px_rgba(16,185,129,0.08)]"
+				>
+              <div className="relative h-56 w-full overflow-hidden bg-[#151d19]">
+                <Image
+                  src={service.img}
+                  alt={service.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/60 to-transparent" />
+
+                <div className="absolute bottom-4 left-5">
+                  <span className="rounded-md border border-emerald-400/20 bg-black/50 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-emerald-300 backdrop-blur-md">
+                    PipsTrust
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-6">
+                <h3 className="text-lg font-semibold text-white transition-colors duration-300 group-hover:text-emerald-400">
+                  {service.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-7 text-gray-400">
+                  {service.desc}
+                </p>
+
+                <div className="mt-6 h-px w-full bg-white/[0.07]" />
+
+                <div className="mt-5 flex items-center justify-between">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    Explore opportunities
+                  </span>
+
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-emerald-500/30 text-emerald-400 transition-all duration-300 group-hover:border-emerald-500 group-hover:bg-emerald-500 group-hover:text-black">
+                    →
+                  </span>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        {/* Read more */}
+        <div className="mt-12 flex justify-center">
+          <button
+            type="button"
+            aria-expanded={showAll}
+            aria-controls="services-grid"
+            onClick={() => setShowAll((current) => !current)}
+            className="group inline-flex items-center gap-3 rounded-lg border border-emerald-500/50 bg-emerald-500 px-8 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-black transition-all duration-300 hover:bg-transparent hover:text-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-[#0a0a0a]"
+          >
+            {showAll ? "Show Less" : "Read More"}
+            <span>{showAll ? "↑" : "↓"}</span>
+          </button>
+        </div>
+
+        {/* Currency comparison */}
+        <div className="mt-24 border-t border-white/[0.07] pt-16">
+          <CurrencyCompare />
+        </div>
+
+      </div>
+
+      <style jsx>{`
+        @keyframes serviceFadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      `}</style>
+    </section>
+  );
 }

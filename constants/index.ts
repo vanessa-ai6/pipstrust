@@ -1,3 +1,110 @@
+
+export const services = [
+  {
+    id: "investment-consultancy",
+    title: "Investment Consultancy",
+    desc: "We develop investment strategies tailored to individual financial goals, helping clients make informed decisions.",
+    img: "/investment-consultancy-sm.jpg",
+    subtitle: "Make informed decisions with a clear investment strategy.",
+    overview:
+      "Investment consultancy focuses on understanding your financial objectives, evaluating available opportunities, and developing an investment strategy that reflects your goals and risk tolerance.",
+    highlights: [
+      "Investment strategy planning",
+      "Portfolio diversification guidance",
+      "Financial goal assessment",
+      "Risk and opportunity evaluation",
+    ],
+    riskNote:
+      "Investment decisions involve risk. Recommendations and strategies do not guarantee profits or eliminate the possibility of losses.",
+  },
+  {
+    id: "crypto-investment",
+    title: "Cryptocurrency Investment",
+    desc: "Explore cryptocurrency markets, including Bitcoin and Ethereum, while understanding their volatility and risks.",
+    img: "/crypto-investment-sm.jpg",
+    subtitle: "Explore opportunities in the evolving digital asset market.",
+    overview:
+      "Cryptocurrency investment involves digital assets that operate on blockchain networks. Learn about established cryptocurrencies, market trends, and the factors that influence digital asset prices.",
+    highlights: [
+      "Bitcoin and Ethereum market insights",
+      "Understanding blockchain technology",
+      "Digital asset market analysis",
+      "Cryptocurrency risk awareness",
+    ],
+    riskNote:
+      "Cryptocurrency prices can fluctuate significantly. You may lose some or all of your invested capital.",
+  },
+  {
+    id: "forex-trading",
+    title: "Forex Trading",
+    desc: "Discover the foreign exchange market and opportunities to trade currency pairs across global markets.",
+    img: "/forex-investment-sm.jpg",
+    subtitle: "Understand the global foreign exchange market.",
+    overview:
+      "Forex trading involves exchanging one currency for another through currency pairs. Exchange rates are influenced by economic data, interest rates, market sentiment, and global events.",
+    highlights: [
+      "Major and minor currency pairs",
+      "Foreign exchange market analysis",
+      "Currency trends and movements",
+      "Trading risk management",
+    ],
+    riskNote:
+      "Forex trading carries substantial risk. Leverage can magnify both profits and losses.",
+  },
+  {
+    id: "stock-commodities",
+    title: "Stocks & Commodities",
+    desc: "Explore stocks and commodities as potential components of a diversified investment portfolio.",
+    img: "/hero_light.png",
+    subtitle: "Discover opportunities across stock and commodity markets.",
+    overview:
+      "Stock and commodity markets provide different ways to participate in financial markets. Stocks represent ownership in companies, while commodities include resources such as gold, oil, and agricultural products.",
+    highlights: [
+      "Stock market fundamentals",
+      "Commodity market insights",
+      "Portfolio diversification",
+      "Market research and analysis",
+    ],
+    riskNote:
+      "Stock and commodity prices can change rapidly. Past market performance does not guarantee future results.",
+  },
+  {
+    id: "real-estate",
+    title: "Real Estate Investment",
+    desc: "Explore real estate investment opportunities with a long-term perspective.",
+    img: "/stats_bg_light.png",
+    subtitle: "Explore property and real estate investment opportunities.",
+    overview:
+      "Real estate investment involves property-related opportunities, including residential, commercial, and other property assets. Market conditions, location, and property management can all affect performance.",
+    highlights: [
+      "Property market research",
+      "Residential and commercial property",
+      "Long-term investment planning",
+      "Property market risk assessment",
+    ],
+    riskNote:
+      "Real estate investments can be affected by market downturns, maintenance costs, liquidity constraints, and regulatory changes.",
+  },
+  {
+    id: "cannabis",
+    title: "Cannabis Investment",
+    desc: "Learn about the cannabis investment sector in markets where it is legal.",
+    img: "/pexels-media.jpeg",
+    subtitle: "Understand an emerging and highly regulated market.",
+    overview:
+      "The cannabis industry includes businesses involved in cultivation, processing, distribution, and related services. Its development varies significantly across jurisdictions due to different laws and regulations.",
+    highlights: [
+      "Cannabis industry research",
+      "Regulatory environment awareness",
+      "Market development insights",
+      "Sector-specific risk assessment",
+    ],
+    riskNote:
+      "Cannabis investments are subject to significant regulatory, legal, operational, and market risks. Availability depends on applicable laws.",
+  },
+];
+
+
 export const countryLogos: Record<string, string> = {
   "United States": "/flags/us.svg",
   Canada: "/flags/ca.svg",
