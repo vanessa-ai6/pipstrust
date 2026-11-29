@@ -4,6 +4,7 @@ import Preloader from '@/components/ui/Preloader'
 import { LOGO_SRC, PRELOADER_BOOT_SCRIPT } from '@/config/preloader'
 import './globals.css'
 import { Providers } from '@/components/layout/Providers'
+import Translator from '@/components/home/Translator'
 
 export const metadata: Metadata = {
   title: { default: 'PipsTrust — Professional Investment Platform', template: '%s | PipsTrust' },
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 error: { iconTheme: { primary: '#ef4444', secondary: '#0a0a0a' } },
               }}
             />
+            <Translator />
           </Providers>
         </div>
       </body>

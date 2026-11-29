@@ -12,7 +12,7 @@ export default function NavBar() {
     `transition-colors ${pathname === path ? 'text-gold-400 font-semibold' : 'text-dark-300 hover:text-gold-400'}`
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-dark-800/50 bg-dark-950/80 backdrop-blur-xl">
+    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-dark-800/50 bg-black backdrop-blur-xl">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         <Logo />
 

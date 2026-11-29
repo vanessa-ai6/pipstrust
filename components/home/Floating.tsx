@@ -131,8 +131,8 @@ export default function Floating() {
 
   return (
     <>
-      <div id="google_translate_element" style={{ display: "none" }} />
-      <div className="gtranslate_wrapper" />
+      {/* <div id="google_translate_element" style={{ display: "none" }} />
+      <div className="gtranslate_wrapper" /> */}
 
       <div
         aria-live="polite"
